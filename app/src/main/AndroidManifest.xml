@@ -5,21 +5,47 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_water_drop"
         android:label="Daily Water Intake"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/ic_water_drop"
         android:supportsRtl="true"
         android:theme="@style/Theme.DailyWaterIntake">
+
+        <!-- Screen 1: Splash Activity (Launcher) -->
         <activity
-            android:name=".MainActivity"
+            android:name=".SplashActivity"
             android:exported="true"
-            android:label="Daily Water Intake"
-            android:theme="@style/Theme.DailyWaterIntake">
+            android:label="Daily Water Intake">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Main Activity -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="Daily Water Intake" />
+
+        <!-- Screen 2: Personal Information Activity -->
+        <activity
+            android:name=".PersonalInfoActivity"
+            android:exported="false"
+            android:label="Personal Information" />
+
+        <!-- Screen 3: Input & Calculate Activity -->
+        <activity
+            android:name=".InputCalculateActivity"
+            android:exported="false"
+            android:label="Input &amp; Calculate" />
+
+        <!-- Screen 4: Result Activity -->
+        <activity
+            android:name=".ResultActivity"
+            android:exported="false"
+            android:label="Calculation Result" />
+
     </application>
 
 </manifest>

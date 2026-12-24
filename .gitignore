@@ -1,0 +1,13 @@
+
+# Gradle
+.gradle/
+**/build/
+
+# Java temporary files
+*.hprof
+
+# Local configuration
+local.properties
+
+# Android Studio temporary files
+.idea/deploymentTargetSelector.xml
