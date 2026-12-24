@@ -1,7 +1,7 @@
-
-# Gradle
+# Gradle & Build outputs
 .gradle/
 **/build/
+*.html
 
 # Java temporary files
 *.hprof
@@ -10,4 +10,4 @@
 local.properties
 
 # Android Studio temporary files
-.idea/deploymentTargetSelector.xml
+.idea/
