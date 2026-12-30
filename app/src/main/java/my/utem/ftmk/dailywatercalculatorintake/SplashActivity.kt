@@ -20,12 +20,11 @@ class SplashActivity : AppCompatActivity() {
         val isLoggedIn = prefManager.getUserName().isNotBlank() && prefManager.getUserName() != "Ali"
 
         if (isLoggedIn) {
-            // Hide button and auto-navigate to Home after 3 seconds
             btnGetStarted.visibility = View.GONE
             Handler(Looper.getMainLooper()).postDelayed({
                 startActivity(Intent(this, MainActivity::class.java))
                 finish()
-            }, 3000)
+            }, 1000)
         } else {
             // Show button for first-time / logged-out user
             btnGetStarted.visibility = View.VISIBLE

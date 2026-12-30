@@ -22,9 +22,9 @@ import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.fragment.app.Fragment
+import com.google.android.material.switchmaterial.SwitchMaterial
 import my.utem.ftmk.dailywatercalculatorintake.R
 import my.utem.ftmk.dailywatercalculatorintake.utils.SharedPrefManager
-import com.google.android.material.switchmaterial.SwitchMaterial
 
 class SettingsFragment : Fragment() {
 
@@ -35,7 +35,7 @@ class SettingsFragment : Fragment() {
     private lateinit var prefManager: SharedPrefManager
 
     private val intervalOptions = arrayOf("Every 1 hour", "Every 2 hours", "Every 3 hours", "Every 4 hours")
-    private val CHANNEL_ID = "water_reminder_channel"
+    private val CHANNEL_ID = "water_reminder_channel_v2"
 
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -43,7 +43,11 @@ class SettingsFragment : Fragment() {
         if (isGranted) {
             scheduleTestNotification()
         } else {
-            Toast.makeText(requireContext(), "Notification permission denied", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                requireContext(),
+                "Notification permission denied. Please enable it in Phone Settings.",
+                Toast.LENGTH_LONG
+            ).show()
         }
     }
 
@@ -60,7 +64,7 @@ class SettingsFragment : Fragment() {
         actvInterval = view.findViewById(R.id.actv_reminder_interval)
         btnTestNotification = view.findViewById(R.id.btnTestNotification)
 
-        createNotificationChannel()
+        createNotificationChannel(requireContext().applicationContext)
         setupDropdown()
         loadSettings()
         setupListeners()
@@ -104,9 +108,11 @@ class SettingsFragment : Fragment() {
     }
 
     private fun checkAndRequestNotificationPermission() {
+        val context = requireContext()
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ActivityCompat.checkSelfPermission(
-                    requireContext(),
+                    context,
                     Manifest.permission.POST_NOTIFICATIONS
                 ) == PackageManager.PERMISSION_GRANTED
             ) {
@@ -120,35 +126,56 @@ class SettingsFragment : Fragment() {
     }
 
     private fun scheduleTestNotification() {
-        Toast.makeText(requireContext(), "⏰ Reminder scheduled! Please wait 10 seconds...", Toast.LENGTH_LONG).show()
+        val appContext = requireContext().applicationContext
+
+        if (!NotificationManagerCompat.from(appContext).areNotificationsEnabled()) {
+            Toast.makeText(
+                appContext,
+                "Notifications are turned OFF in your phone settings!",
+                Toast.LENGTH_LONG
+            ).show()
+            return
+        }
+
+        val soundEnabled = switchSoundVibration.isChecked
+        Toast.makeText(appContext, "Reminder scheduled!", Toast.LENGTH_LONG).show()
 
         Handler(Looper.getMainLooper()).postDelayed({
-            showWaterNotification()
+            showWaterNotification(appContext, soundEnabled)
         }, 10000)
     }
 
     @SuppressLint("MissingPermission")
-    private fun showWaterNotification() {
-        val builder = NotificationCompat.Builder(requireContext(), CHANNEL_ID)
+    private fun showWaterNotification(appContext: Context, soundEnabled: Boolean) {
+        createNotificationChannel(appContext)
+
+        val builder = NotificationCompat.Builder(appContext, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_water_drop)
             .setContentTitle("Water Reminder 💧")
             .setContentText("Time to drink a glass of water! Stay hydrated.")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
 
-        NotificationManagerCompat.from(requireContext()).notify(1001, builder.build())
+        if (soundEnabled) {
+            builder.setDefaults(NotificationCompat.DEFAULT_ALL)
+        } else {
+            builder.setSilent(true)
+        }
+
+        NotificationManagerCompat.from(appContext).notify(1001, builder.build())
     }
 
-    private fun createNotificationChannel() {
+    private fun createNotificationChannel(appContext: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val name = "Water Reminder Channel"
             val descriptionText = "Channel for daily water intake reminders"
             val importance = NotificationManager.IMPORTANCE_HIGH
             val channel = NotificationChannel(CHANNEL_ID, name, importance).apply {
                 description = descriptionText
+                enableVibration(true)
             }
-            val notificationManager: NotificationManager =
-                requireActivity().getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val notificationManager =
+                appContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             notificationManager.createNotificationChannel(channel)
         }
     }

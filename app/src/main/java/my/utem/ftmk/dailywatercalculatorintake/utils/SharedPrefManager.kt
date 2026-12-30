@@ -24,6 +24,7 @@ class SharedPrefManager private constructor(context: Context) {
 
         // Profile Keys
         private const val KEY_USER_NAME = "key_user_name"
+        private const val KEY_USER_AGE = "key_user_age"
         private const val KEY_USER_WEIGHT = "key_user_weight"
         private const val KEY_DAILY_GOAL = "key_daily_goal"
 
@@ -54,7 +55,15 @@ class SharedPrefManager private constructor(context: Context) {
             .apply()
     }
 
+    fun saveUserAge(age: Int) {
+        prefs.edit()
+            .putInt(KEY_USER_AGE, age)
+            .apply()
+    }
+
     fun getUserName(): String = prefs.getString(KEY_USER_NAME, "Ali") ?: "Ali"
+
+    fun getUserAge(): Int = prefs.getInt(KEY_USER_AGE, 0)
 
     fun getUserWeight(): Double = prefs.getFloat(KEY_USER_WEIGHT, 65.0f).toDouble()
 
