@@ -13,7 +13,6 @@
         android:title="Input &amp; Calculate"
         android:titleTextColor="@color/white" />
 
-    <!-- Empty Page Content (Design your own layout here) -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"

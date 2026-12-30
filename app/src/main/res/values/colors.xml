@@ -6,9 +6,9 @@
     <color name="white">#FFFFFF</color>
 
     <!-- Person A Theme Colors (Calculator & Home Dashboard) -->
-    <color name="primary_purple">#5E2CA5</color>
-    <color name="primary_purple_dark">#431C7A</color>
-    <color name="primary_purple_light">#EDE7F6</color>
+    <color name="primary_purple">#7E57C2</color>       <!-- Soft, Gentle Purple -->
+    <color name="primary_purple_dark">#5E35B1</color>  <!-- Deep Soft Purple -->
+    <color name="primary_purple_light">#F3EFFF</color> <!-- Airy Pastel Lavender -->
 
     <color name="water_blue">#1E88E5</color>
     <color name="water_blue_dark">#1565C0</color>

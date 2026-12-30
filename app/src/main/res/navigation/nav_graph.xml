@@ -6,27 +6,27 @@
 
     <fragment
         android:id="@+id/nav_home"
-        android:name="com.example.dailywaterintake.ui.HomeFragment"
+        android:name="my.utem.ftmk.dailywatercalculatorintake.ui.HomeFragment"
         android:label="Home" />
 
     <fragment
         android:id="@+id/nav_calculator"
-        android:name="com.example.dailywaterintake.ui.CalculatorFragment"
+        android:name="my.utem.ftmk.dailywatercalculatorintake.ui.CalculatorFragment"
         android:label="Water Calculator" />
 
     <fragment
         android:id="@+id/nav_history"
-        android:name="com.example.dailywaterintake.ui.HistoryFragment"
+        android:name="my.utem.ftmk.dailywatercalculatorintake.ui.HistoryFragment"
         android:label="History" />
 
     <fragment
         android:id="@+id/nav_settings"
-        android:name="com.example.dailywaterintake.ui.SettingsFragment"
+        android:name="my.utem.ftmk.dailywatercalculatorintake.ui.SettingsFragment"
         android:label="Settings &amp; Reminders" />
 
     <fragment
         android:id="@+id/nav_profile"
-        android:name="com.example.dailywaterintake.ui.ProfileFragment"
+        android:name="my.utem.ftmk.dailywatercalculatorintake.ui.ProfileFragment"
         android:label="Profile" />
 
 </navigation>
