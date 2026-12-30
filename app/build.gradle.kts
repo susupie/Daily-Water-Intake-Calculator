@@ -1,14 +1,15 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("kotlin-kapt")
 }
 
 android {
-    namespace = "com.example.dailywaterintake"
+    namespace = "my.utem.ftmk.dailywatercalculatorintake"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.dailywaterintake"
+        applicationId = "my.utem.ftmk.dailywatercalculatorintake"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
@@ -65,6 +66,12 @@ dependencies {
     implementation("androidx.navigation:navigation-fragment-ktx:2.7.7")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
     implementation("androidx.compose.material:material-icons-extended")
+
+    // Room Database
+    val roomVersion = "2.6.1"
+    implementation("androidx.room:room-runtime:$roomVersion")
+    implementation("androidx.room:room-ktx:$roomVersion")
+    kapt("androidx.room:room-compiler:$roomVersion")
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
