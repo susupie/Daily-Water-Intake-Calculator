@@ -1,6 +1,30 @@
 <resources>
+    <!-- Existing repo colors -->
     <color name="blue_primary">#1E88E5</color>
     <color name="blue_container">#BBDEFB</color>
     <color name="blue_on_container">#0D47A1</color>
     <color name="white">#FFFFFF</color>
+
+    <!-- Person A Theme Colors (Calculator & Home Dashboard) -->
+    <color name="primary_purple">#5E2CA5</color>
+    <color name="primary_purple_dark">#431C7A</color>
+    <color name="primary_purple_light">#EDE7F6</color>
+
+    <color name="water_blue">#1E88E5</color>
+    <color name="water_blue_dark">#1565C0</color>
+    <color name="water_blue_light">#E3F2FD</color>
+    <color name="water_cyan">#4FC3F7</color>
+
+    <color name="background_light">#F5F7FB</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="border_light">#DCE3F0</color>
+    <color name="text_primary">#1F2937</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_hint">#9CA3AF</color>
+
+    <color name="success_green">#16A34A</color>
+    <color name="success_green_light">#DCFCE7</color>
+    <color name="warning_amber">#F59E0B</color>
+    <color name="warning_amber_light">#FEF3C7</color>
+    <color name="error_red">#DC2626</color>
 </resources>

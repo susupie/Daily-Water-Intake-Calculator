@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Daily Water Intake Calculator</string>
+
+    <!-- Calculator Fragment (A1) -->
+    <string name="calc_header_title">Enter Calculation Details</string>
+    <string name="calc_header_subtitle">Provide your weight and activity level.</string>
+    <string name="calc_weight_label">Weight (kg)</string>
+    <string name="calc_weight_hint">e.g. 68</string>
+    <string name="calc_activity_label">Activity Level</string>
+
+    <string name="activity_low_title">Low</string>
+    <string name="activity_low_desc">Light activity (e.g., study, office work)</string>
+    <string name="activity_moderate_title">Moderate</string>
+    <string name="activity_moderate_desc">Regular activity (e.g., walking, cycling)</string>
+    <string name="activity_high_title">High</string>
+    <string name="activity_high_desc">Intense activity (e.g., sports, training)</string>
+
+    <string name="btn_calculate">CALCULATE</string>
+    <string name="btn_clear">CLEAR</string>
+    <string name="btn_apply_goal">APPLY GOAL TO HOME</string>
+
+    <string name="calc_result_title">Recommended Water Intake</string>
+    <string name="calc_result_formula">Formula: Weight (kg) × 35</string>
+    <string name="calc_tips_title">Hydration Recommendation</string>
+
+    <!-- Validation Messages (Toast) -->
+    <string name="error_empty_weight">Please enter your body weight (kg).</string>
+    <string name="error_invalid_weight">Please enter a valid positive number for weight.</string>
+    <string name="error_weight_range">Please enter a realistic weight between 1 and 500 kg.</string>
+    <string name="toast_goal_applied">Daily goal updated to %1$s on Home Screen!</string>
+    <string name="toast_calc_success">Recommended intake: %1$s</string>
+
+    <!-- Home Fragment (A2) -->
+    <string name="home_greeting_default">Daily Hydration</string>
+    <string name="home_greeting_named">Hi, %1$s!</string>
+    <string name="home_subtitle">Track your water intake throughout the day.</string>
+    <string name="home_intake_label">Current Intake</string>
+    <string name="home_goal_label">Daily Goal</string>
+    <string name="home_progress_label">Completion</string>
+    <string name="home_remaining_format">%1$s remaining to reach your goal</string>
+    <string name="home_goal_reached">Daily goal achieved! Great job staying hydrated.</string>
+
+    <string name="home_quick_add_title">Quick Add Water</string>
+    <string name="btn_add_250">+250 ml</string>
+    <string name="btn_add_250_sub">1 Glass</string>
+    <string name="btn_add_500">+500 ml</string>
+    <string name="btn_add_500_sub">1 Bottle</string>
+    <string name="btn_undo">Undo Last</string>
+    <string name="btn_reset_today">Reset Today</string>
+
+    <string name="home_entries_title">Today\'s Intake Log</string>
+    <string name="home_entries_empty">No water logged yet today. Tap +250 ml or +500 ml to start!</string>
+    <string name="home_tip_title">Hydration Tip</string>
+    <string name="home_tip_body">Spread your water intake evenly throughout the day and drink extra during hot weather or exercise.</string>
+
+    <string name="toast_added_water">Added %1$d ml! Total: %2$s (%3$s)</string>
+    <string name="toast_undo_done">Removed last entry (%1$d ml).</string>
+    <string name="toast_undo_empty">No intake entry to undo.</string>
+    <string name="toast_reset_done">Today\'s intake has been reset to 0 ml.</string>
+</resources>
