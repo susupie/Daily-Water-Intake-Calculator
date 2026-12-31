@@ -104,15 +104,8 @@ class CalculatorFragment : Fragment() {
             return
         }
 
-        // Calculation formula: Weight (kg) * Multiplier based on activity
-        val multiplier = when (selectedActivityLevel) {
-            "Low" -> 30.0
-            "High" -> 40.0
-            else -> 35.0 // Moderate
-        }
-
-        calculatedGoalMl = (weight * multiplier).toInt()
-        val litres = calculatedGoalMl / 1000.0
+        // Fixed calculation formula: Weight (kg) * 35
+        calculatedGoalMl = (weight * 35).toInt()
 
         tvResultMl.text = String.format("%,d ml", calculatedGoalMl)
         tvResultLitres.text = String.format("(= %.2f litres) per day", litres)
