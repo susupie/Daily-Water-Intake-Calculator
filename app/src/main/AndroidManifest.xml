@@ -36,18 +36,6 @@
             android:exported="false"
             android:label="Personal Information" />
 
-        <!-- Screen 3: Input & Calculate Activity -->
-        <activity
-            android:name=".InputCalculateActivity"
-            android:exported="false"
-            android:label="Input &amp; Calculate" />
-
-        <!-- Screen 4: Result Activity -->
-        <activity
-            android:name=".ResultActivity"
-            android:exported="false"
-            android:label="Calculation Result" />
-
     </application>
 
 </manifest>

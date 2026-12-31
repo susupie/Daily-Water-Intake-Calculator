@@ -9,10 +9,10 @@ import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.widget.AppCompatButton
 import androidx.fragment.app.Fragment
-import com.google.android.material.textfield.TextInputEditText
 import my.utem.ftmk.dailywatercalculatorintake.PersonalInfoActivity
 import my.utem.ftmk.dailywatercalculatorintake.R
 import my.utem.ftmk.dailywatercalculatorintake.utils.SharedPrefManager
+import com.google.android.material.textfield.TextInputEditText
 
 class ProfileFragment : Fragment() {
 
@@ -46,9 +46,8 @@ class ProfileFragment : Fragment() {
         }
 
         btnLogout.setOnClickListener {
-            // Clear name & age session so app opens fresh next time
-            prefManager.saveUserProfile("", prefManager.getUserWeight(), prefManager.getDailyGoal())
-            prefManager.saveUserAge(0)
+            // Clear name session so app opens to Splash/Personal Info next time
+            prefManager.saveUserProfile("", 21, prefManager.getUserWeight(), prefManager.getDailyGoal())
 
             val intent = Intent(requireContext(), PersonalInfoActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -66,7 +65,7 @@ class ProfileFragment : Fragment() {
         val dailyGoal = prefManager.getDailyGoal()
 
         etName.setText(name)
-        etAge.setText(if (age > 0) age.toString() else "")
+        etAge.setText(if (age > 0) age.toString() else "21")
         etWeight.setText(if (weight > 0) weight.toString() else "65.0")
         etDailyGoal.setText(dailyGoal.toString())
     }
@@ -82,17 +81,11 @@ class ProfileFragment : Fragment() {
             return
         }
 
-        val age = ageStr.toIntOrNull()
-        if (age == null || age <= 0 || age > 120) {
-            etAge.error = "Please enter a valid age"
-            return
-        }
-
+        val age = ageStr.toIntOrNull() ?: 21
         val weight = weightStr.toDoubleOrNull() ?: 65.0
         val dailyGoal = goalStr.toIntOrNull() ?: 2275
 
-        prefManager.saveUserProfile(name, weight, dailyGoal)
-        prefManager.saveUserAge(age)
+        prefManager.saveUserProfile(name, age, weight, dailyGoal)
 
         Toast.makeText(requireContext(), "Profile saved successfully! 💧", Toast.LENGTH_SHORT).show()
     }

@@ -106,6 +106,7 @@ class CalculatorFragment : Fragment() {
 
         // Fixed calculation formula: Weight (kg) * 35
         calculatedGoalMl = (weight * 35).toInt()
+        val litres = calculatedGoalMl / 1000.0
 
         tvResultMl.text = String.format("%,d ml", calculatedGoalMl)
         tvResultLitres.text = String.format("(= %.2f litres) per day", litres)
@@ -127,6 +128,7 @@ class CalculatorFragment : Fragment() {
             val prefManager = SharedPrefManager.getInstance(requireContext())
             prefManager.saveUserProfile(
                 name = prefManager.getUserName(),
+                age = prefManager.getUserAge(),
                 weight = prefManager.getUserWeight(),
                 dailyGoal = calculatedGoalMl
             )
