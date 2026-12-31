@@ -4,8 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
-import com.google.android.material.textfield.TextInputEditText
 import my.utem.ftmk.dailywatercalculatorintake.utils.SharedPrefManager
+import com.google.android.material.textfield.TextInputEditText
 
 class PersonalInfoActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,9 +18,8 @@ class PersonalInfoActivity : AppCompatActivity() {
 
         val prefManager = SharedPrefManager.getInstance(this)
         etName.setText(prefManager.getUserName())
-        val savedAge = prefManager.getUserAge()
-        if (savedAge > 0) {
-            etAge.setText(savedAge.toString())
+        if (prefManager.getUserAge() > 0) {
+            etAge.setText(prefManager.getUserAge().toString())
         }
 
         btnStart.setOnClickListener {
@@ -31,15 +30,13 @@ class PersonalInfoActivity : AppCompatActivity() {
                 etName.error = "Please enter your name"
                 return@setOnClickListener
             }
-
-            val age = ageStr.toIntOrNull()
-            if (age == null || age <= 0 || age > 120) {
-                etAge.error = "Please enter a valid age"
+            if (ageStr.isEmpty()) {
+                etAge.error = "Please enter your age"
                 return@setOnClickListener
             }
 
-            prefManager.saveUserProfile(name, prefManager.getUserWeight(), prefManager.getDailyGoal())
-            prefManager.saveUserAge(age)
+            val age = ageStr.toIntOrNull() ?: 21
+            prefManager.saveUserProfile(name, age, prefManager.getUserWeight(), prefManager.getDailyGoal())
 
             startActivity(Intent(this, MainActivity::class.java))
             finish()

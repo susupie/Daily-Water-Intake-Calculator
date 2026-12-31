@@ -47,23 +47,18 @@ class SharedPrefManager private constructor(context: Context) {
     }
 
     // --- Profile Operations ---
-    fun saveUserProfile(name: String, weight: Double, dailyGoal: Int) {
+    fun saveUserProfile(name: String, age: Int, weight: Double, dailyGoal: Int) {
         prefs.edit()
             .putString(KEY_USER_NAME, name)
+            .putInt(KEY_USER_AGE, age)
             .putFloat(KEY_USER_WEIGHT, weight.toFloat())
             .putInt(KEY_DAILY_GOAL, dailyGoal)
             .apply()
     }
 
-    fun saveUserAge(age: Int) {
-        prefs.edit()
-            .putInt(KEY_USER_AGE, age)
-            .apply()
-    }
-
     fun getUserName(): String = prefs.getString(KEY_USER_NAME, "Ali") ?: "Ali"
 
-    fun getUserAge(): Int = prefs.getInt(KEY_USER_AGE, 0)
+    fun getUserAge(): Int = prefs.getInt(KEY_USER_AGE, 21)
 
     fun getUserWeight(): Double = prefs.getFloat(KEY_USER_WEIGHT, 65.0f).toDouble()
 
