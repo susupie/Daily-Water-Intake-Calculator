@@ -1,11 +1,9 @@
 <resources>
-    <!-- Existing repo colors -->
     <color name="blue_primary">#1E88E5</color>
     <color name="blue_container">#BBDEFB</color>
     <color name="blue_on_container">#0D47A1</color>
     <color name="white">#FFFFFF</color>
 
-    <!-- Person A Theme Colors (Calculator & Home Dashboard) -->
     <color name="primary_purple">#7E57C2</color>       <!-- Soft, Gentle Purple -->
     <color name="primary_purple_dark">#5E35B1</color>  <!-- Deep Soft Purple -->
     <color name="primary_purple_light">#F3EFFF</color> <!-- Airy Pastel Lavender -->
