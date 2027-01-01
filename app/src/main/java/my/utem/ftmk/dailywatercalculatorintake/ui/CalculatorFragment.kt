@@ -104,7 +104,7 @@ class CalculatorFragment : Fragment() {
             return
         }
 
-        // Fixed calculation formula: Weight (kg) * 35
+        // calculation formula: Weight (kg) * 35
         calculatedGoalMl = (weight * 35).toInt()
         val litres = calculatedGoalMl / 1000.0
 

@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Daily Water Intake Calculator</string>
 
-    <!-- Calculator Fragment (A1) -->
+    <!-- Calculator Fragment -->
     <string name="calc_header_title">Enter Calculation Details</string>
     <string name="calc_header_subtitle">Provide your weight and activity level.</string>
     <string name="calc_weight_label">Weight (kg)</string>
@@ -31,7 +31,7 @@
     <string name="toast_goal_applied">Daily goal updated to %1$s on Home Screen!</string>
     <string name="toast_calc_success">Recommended intake: %1$s</string>
 
-    <!-- Home Fragment (A2) -->
+    <!-- Home Fragment -->
     <string name="home_greeting_default">Daily Hydration</string>
     <string name="home_greeting_named">Hi, %1$s!</string>
     <string name="home_subtitle">Track your water intake throughout the day.</string>

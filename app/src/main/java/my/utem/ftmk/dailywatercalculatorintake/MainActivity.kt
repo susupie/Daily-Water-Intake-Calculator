@@ -20,7 +20,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Blend bottom system navigation bar cleanly with the app background
         window.navigationBarColor = ContextCompat.getColor(this, R.color.background_light)
         WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars = true
 

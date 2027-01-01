@@ -128,15 +128,4 @@ class SharedPrefManager private constructor(context: Context) {
         prefs.edit().putString(KEY_HISTORY_DATA, jsonArray.toString()).apply()
     }
 
-    fun addOrUpdateHistoryRecord(date: String, amountMl: Int, goalMl: Int) {
-        val currentList = getHistoryList().toMutableList()
-        val index = currentList.indexOfFirst { it.date.equals(date, ignoreCase = true) }
-        if (index != -1) {
-            val existing = currentList[index]
-            currentList[index] = WaterHistoryItem(existing.id, date, amountMl, goalMl)
-        } else {
-            currentList.add(0, WaterHistoryItem(System.currentTimeMillis().toString(), date, amountMl, goalMl))
-        }
-        saveHistoryList(currentList)
-    }
 }
